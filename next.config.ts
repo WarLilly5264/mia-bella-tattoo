@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  allowedDevOrigins: ['26.82.116.201'], // ใส่ IP ของเครื่องเราตรงนี้
 };
 
 export default nextConfig;

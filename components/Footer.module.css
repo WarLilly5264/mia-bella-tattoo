@@ -1,0 +1,52 @@
+.footer {
+  background-color: #111;
+  color: #fff;
+  border-top: 1px solid #333; /* เส้นขอบบางๆ แยกส่วนเนื้อหากับ Footer */
+  padding-top: 4rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  padding: 0 2rem 3rem 2rem;
+}
+
+.section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.text {
+  color: #aaa;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.socials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.socials a {
+  color: #aaa;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.socials a:hover {
+  color: #fff;
+}
+
+.bottomBar {
+  background-color: #000;
+  text-align: center;
+  padding: 1.5rem;
+  color: #666;
+  font-size: 0.9rem;
+}

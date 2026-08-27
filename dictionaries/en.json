@@ -1,0 +1,25 @@
+{
+  "navigation": {
+    "home": "Home",
+    "gallery": "Gallery",
+    "booking": "Booking"
+  },
+  "page": {
+    "title": "Mia Bella Tattoo",
+    "subtitle": "Tattoo & Piercing Shop in Bangkok"
+  },
+  "home": {
+    "featured_works": "Featured Works",
+    "view_all": "View All Gallery"
+  },
+  "footer": {
+    "contact": "Contact Us",
+    "follow": "Follow Us",
+    "address": "Bangkok, Thailand",
+    "rights": "All Rights Reserved"
+  },
+  "gallery_page": {
+    "title": "Our Gallery",
+    "description": "All tattoo works from Mia Bella Tattoo"
+  }
+}

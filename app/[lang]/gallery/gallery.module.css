@@ -1,0 +1,270 @@
+.main {
+  min-height: 100vh;
+  padding: 6rem 2rem 4rem 2rem;
+  background-color: #0a0a0a;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-size: 3.5rem;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.description {
+  color: #888;
+  font-size: 1.2rem;
+}
+
+/* ตั้งค่า Grid ให้เรียงรูปสวยๆ */
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.imageCard {
+  position: relative;
+  aspect-ratio: 4 / 5; /* สัดส่วนภาพแนวตั้งคล้ายๆ IG ดูงานสักสวยดี */
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #1a1a1a; /* สีพื้นหลังเผื่อรูปโหลดไม่ขึ้น */
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ทำให้รูปเต็มกล่องพอดี ไม่เสียสัดส่วน */
+  transition: transform 0.5s ease;
+}
+
+.imageCard:hover .image {
+  transform: scale(1.1); /* ซูมรูปนิดนึงตอนเมาส์ชี้ */
+}
+
+/* เอฟเฟกต์สีดำโปร่งแสงตอนเอาเมาส์ชี้ */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.imageCard:hover .overlay {
+  opacity: 1;
+}
+
+.overlay span {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 2px solid #fff;
+  padding: 0.5rem 1.5rem;
+}
+
+/* Responsive สำหรับมือถือ */
+/* =========================================
+   Responsive สำหรับมือถือ (ปรับปรุงใหม่)
+========================================= */
+@media (max-width: 768px) {
+  .galleryGrid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* รูปเล็กลง โชว์ 2 แถว */
+    gap: 1rem;
+  }
+
+  .modalOverlay {
+    padding: 1rem;
+    align-items: center; 
+  }
+  
+  .modalContent {
+    max-height: 90vh; 
+    /* อนุญาตให้ใช้นิ้วปัดเลื่อนขึ้นลงได้ ในกรณีที่รูป + ข้อความยาวกว่าหน้าจอมือถือ */
+    overflow-y: auto; 
+    border-radius: 8px;
+    background-color: #1a1a1a;
+  }
+
+  .modalImage {
+    max-height: 55vh; /* บังคับรูปไม่ให้สูงเกินไป เพื่อให้เหลือที่โชว์ข้อความด้านล่าง */
+    width: 100%;
+    object-fit: cover; /* บนมือถือใช้ cover ให้รูปเต็มกล่อง */
+  }
+
+  .modalInfo {
+    padding: 1.5rem 1rem;
+  }
+
+  .modalInfo h3 {
+    font-size: 1.3rem;
+  }
+
+  .modalInfo p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .closeBtn {
+    /* ปรับปุ่มกากบาทให้ใหญ่ขึ้น และลอยอยู่ด้านมุมขวาบนสุดของจอ กดยากๆ */
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    font-size: 2.5rem;
+    background-color: rgba(0, 0, 0, 0.5); /* ใส่พื้นหลังดำโปร่งแสงนิดๆ เผื่อไปทับสีรูป */
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+/* =========================================
+   อัปเดต Overlay (ตอนเมาส์ชี้)
+========================================= */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75); /* ปรับให้ทึบขึ้นนิดนึงให้อ่านตัวหนังสือชัด */
+  display: flex;
+  flex-direction: column; /* เรียงข้อความบน-ล่าง */
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  padding: 1rem;
+  text-align: center;
+}
+
+.overlayTitle {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.overlayBtn {
+  color: #fff;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 1px solid #fff;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+}
+
+/* =========================================
+   อัปเดต Modal (Lightbox)
+========================================= */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.95); /* สีดำสนิทขึ้นเพื่อให้รูปเด่น */
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  backdrop-filter: blur(8px);
+}
+
+.modalContent {
+  position: relative;
+  max-width: 800px; /* จำกัดความกว้างไม่ให้ใหญ่เกิน */
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column; /* จัดรูปและข้อความบน-ล่าง */
+  align-items: center;
+}
+
+.modalImage {
+  max-width: 100%;
+  max-height: 70vh; /* เผื่อที่ไว้ให้กล่องข้อความด้านล่าง */
+  object-fit: contain;
+  border-radius: 8px 8px 0 0; /* โค้งเฉพาะมุมบน */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* กล่องข้อความใต้รูป */
+.modalInfo {
+  background-color: #1a1a1a;
+  width: 100%;
+  padding: 1.5rem 2rem;
+  border-radius: 0 0 8px 8px; /* โค้งเฉพาะมุมล่าง */
+  text-align: center;
+}
+
+.modalInfo h3 {
+  color: #fff;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.modalInfo p {
+  color: #bbb;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.closeBtn {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: transparent;
+  color: #fff;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  line-height: 1;
+}
+
+.closeBtn:hover {
+  color: #ff4444;
+}
+
+@media (max-width: 768px) {
+  .modalOverlay {
+    padding: 1rem;
+  }
+  .closeBtn {
+    top: -35px;
+    right: 5px;
+  }
+  .modalInfo {
+    padding: 1rem;
+  }
+  .modalInfo h3 {
+    font-size: 1.2rem;
+  }
+  .modalInfo p {
+    font-size: 0.9rem;
+  }
+}

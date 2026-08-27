@@ -1,0 +1,178 @@
+/* =========================================
+   หน้า Home (app/[lang]/page.module.css)
+========================================= */
+
+.main {
+  width: 100%;
+}
+
+/* ---------------- Hero Section ---------------- */
+.hero {
+  /* ใช้สีเทาเข้มเกือบดำ สไตล์ Dark Mode */
+  background-color: #121212; 
+  /* ให้ความสูงเต็มหน้าจอ หักลบความสูงของ Navbar คร่าวๆ */
+  min-height: calc(100vh - 70px); 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.heroContent {
+  max-width: 800px;
+}
+
+.title {
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  color: #a0a0a0;
+  margin-bottom: 2.5rem;
+}
+
+/* กลุ่มปุ่มกด */
+.ctaGroup {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+/* ตั้งค่าปุ่มทั้ง 2 แบบ */
+.primaryBtn, .secondaryBtn {
+  display: inline-block;      /* สำคัญ: เพื่อให้แท็ก Link ไม่แบน */
+  text-decoration: none;      /* เอาขีดเส้นใต้ออก */
+  text-align: center;         /* จัดข้อความให้อยู่ตรงกลาง */
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  border-radius: 4px; /* ถ้าชอบเหลี่ยมๆ ให้เปลี่ยนเป็น 0 */
+}
+
+/* ปุ่มหลัก (เช่น จองคิว) เน้นพื้นหลังสว่าง */
+.primaryBtn {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #ffffff;
+}
+
+.primaryBtn:hover {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+/* ปุ่มรอง (เช่น ดูผลงาน) เน้นเฉพาะเส้นขอบ */
+.secondaryBtn {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.secondaryBtn:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+
+/* ---------------- Featured Gallery ---------------- */
+.featuredSection {
+  padding: 5rem 2rem;
+  background-color: #0a0a0a; /* ดำเข้มกว่า Hero นิดนึงให้มีมิติ */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.gridContainer {
+  display: grid;
+  /* จัด Layout อัตโนมัติ: ถ้าจอเล็กจะเหลือ 1 คอลัมน์ จอใหญ่สุดจะได้ 3 คอลัมน์ */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1200px; /* จำกัดความกว้างไม่ให้รูปใหญ่เกินไปบนจอคอม */
+  margin-bottom: 3rem;
+}
+
+.gridItem {
+  background-color: #1a1a1a;
+  aspect-ratio: 1 / 1; /* บังคับให้กล่องเป็นสี่เหลี่ยมจัตุรัสเสมอ */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #444;
+  font-size: 1.2rem;
+  border-radius: 4px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.gridItem:hover {
+  transform: scale(1.02); /* ลูกเล่นขยายรูปนิดนึงตอนเอาเมาส์ชี้ */
+  background-color: #222;
+}
+
+
+/* ---------------- Responsive สำหรับมือถือ ---------------- */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.8rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .ctaGroup {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .primaryBtn, .secondaryBtn {
+    width: 100%; /* ให้ปุ่มกว้างเต็มจอในมือถือ จะกดง่ายขึ้น */
+  }
+
+  .sectionTitle {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+}
+/* เพิ่มเติมสำหรับรูปภาพในส่วน Featured Gallery */
+.gridItem {
+  /* ลบ background-color กับ content กลางกล่องทิ้งไปได้เลยครับ */
+  background-color: transparent; 
+  aspect-ratio: 1 / 1; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  overflow: hidden; /* ป้องกันรูปทะลุกรอบ */
+}
+
+.featuredImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ให้รูปเต็มกรอบ */
+}

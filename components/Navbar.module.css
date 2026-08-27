@@ -1,0 +1,141 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background-color: transparent; /* โปร่งใสเมื่ออยู่บนสุด */
+  color: white;
+  
+  /* ทำให้ Navbar ติดขอบบนเสมอ */
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100; /* ให้อยู่บนสุดเหนือทุกอย่าง */
+  transition: all 0.3s ease; /* เอฟเฟกต์นุ่มๆ ตอนเลื่อนจอ */
+}
+
+/* คลาสที่จะทำงานเมื่อเลื่อนจอลง */
+.navbar.scrolled {
+  padding: 1rem 2rem; /* หดให้เล็กลงนิดนึง */
+  background-color: rgba(10, 10, 10, 0.9); /* สีดำโปร่งแสง */
+  backdrop-filter: blur(10px); /* เอฟเฟกต์เบลอหลัง Navbar (เหมือน iOS) */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.logo a {
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-decoration: none;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.menuContainer {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.navLinks {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navLinks a {
+  text-decoration: none;
+  color: #ccc;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+.navLinks a:hover {
+  color: #fff;
+}
+
+.langSwitcher {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.langSwitcher a {
+  text-decoration: none;
+  color: #888;
+  transition: color 0.3s;
+}
+
+.langSwitcher a:hover {
+  color: #fff;
+}
+
+.activeLang {
+  color: #fff !important;
+  font-weight: bold;
+}
+
+.hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* -------------------------------- */
+/* สำหรับมือถือ */
+/* -------------------------------- */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+    background-color: #0a0a0a; /* มือถือให้สีทึบเลย จะได้อ่านง่าย */
+  }
+
+  .logo a {
+    font-size: 1.5rem;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .menuContainer {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #111;
+    padding: 2rem 0;
+    gap: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .menuContainer.open {
+    display: flex;
+  }
+
+  .navLinks {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .langSwitcher {
+    padding-top: 1.5rem;
+    border-top: 1px solid #333;
+    width: 60%;
+    justify-content: center;
+  }
+}
