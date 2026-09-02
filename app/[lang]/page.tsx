@@ -81,7 +81,8 @@ export default function Home({ params }: { params: Promise<{ lang: string }> }) 
         <div className={styles.aboutContainer}>
           <motion.div className={styles.aboutImageWrapper} initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
             <div className={styles.certBadge}>Certified</div>
-            <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=600&q=80" alt="Artist Certificate" className={styles.aboutImage} />
+            <img src="/owner.jpg" alt="Artist Profile" className={styles.aboutImage} 
+/>
           </motion.div>
           <motion.div className={styles.aboutContent} initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
             <h2 className={styles.aboutTitle}>{dict.about.title}</h2>
