@@ -81,7 +81,7 @@ export default function Home({ params }: { params: Promise<{ lang: string }> }) 
         <div className={styles.aboutContainer}>
           <motion.div className={styles.aboutImageWrapper} initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
             <div className={styles.certBadge}>Certified</div>
-            <img src="/owner.jpg" alt="Artist Profile" className={styles.aboutImage} 
+            <img src="/owner.png" alt="Artist Profile" className={styles.aboutImage} 
 />
           </motion.div>
           <motion.div className={styles.aboutContent} initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
