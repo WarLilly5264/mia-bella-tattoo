@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "../globals.css";
 import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer"; // 1. Import Footer เข้ามา
+import Footer from '../../components/Footer';
 import { getDictionary } from "../../dictionaries/getDictionary"; 
 
 const inter = Inter({ subsets: ["latin"] });
@@ -22,16 +22,13 @@ export default async function RootLayout({
   const { lang } = await params;
   const dict = await getDictionary(lang);
 
-  return (
+return (
     <html lang={lang}>
-      <body className={inter.className}>
+      <body>
         <Navbar lang={lang} dict={dict.navigation} />
-        
-        {/* เนื้อหาหลักของหน้าเว็บ */}
-        {children} 
-        
-        {/* 2. วาง Footer ไว้ล่างสุด และส่งคำแปลหมวด footer ไปให้ */}
-        <Footer lang={lang} dict={dict.footer} />
+        {children}
+        {/* ใส่ Footer ไว้ตรงนี้ ใต้ children */}
+        <Footer dict={dict} /> 
       </body>
     </html>
   );

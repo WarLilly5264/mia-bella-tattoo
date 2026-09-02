@@ -13,7 +13,9 @@
     "view_all": "View All Gallery"
   },
   "footer": {
-    "contact": "Contact Us",
+    "about": "About Us",
+    "about_desc": "Mia Bella Tattoo & Piercing Shop. Custom tattoo designs and professional piercing services.",
+    "contact": "Contact",
     "follow": "Follow Us",
     "address": "Bangkok, Thailand",
     "rights": "All Rights Reserved"

@@ -2,47 +2,52 @@ import Link from 'next/link';
 import styles from './Footer.module.css';
 
 interface FooterProps {
-  lang: string;
-  dict: {
-    contact: string;
-    follow: string;
-    address: string;
-    rights: string;
-  };
+  dict: any;
 }
 
-export default function Footer({ lang, dict }: FooterProps) {
+export default function Footer({ dict }: FooterProps) {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
         
-        {/* คอลัมน์ที่ 1: ชื่อร้านและที่อยู่ */}
-        <div className={styles.section}>
-          <h3>TattooStudio</h3>
-          <p className={styles.text}>{dict.address}</p>
+        {/* คอลัมน์ 1: ข้อมูลร้าน */}
+        <div className={styles.column}>
+          <h3 className={styles.brand}>MIA BELLA</h3>
+          <p className={styles.desc}>{dict.footer.about_desc}</p>
         </div>
 
-        {/* คอลัมน์ที่ 2: ช่องทางการติดต่อ */}
-        <div className={styles.section}>
-          <h3>{dict.contact}</h3>
-          <p className={styles.text}>Tel: 080-000-0000</p>
-          <p className={styles.text}>Line: @tattoostudio</p>
+        {/* คอลัมน์ 2: ช่องทางติดต่อ */}
+        <div className={styles.column}>
+          <h4 className={styles.title}>{dict.footer.contact}</h4>
+          <ul className={styles.links}>
+            <li>📍 {dict.footer.address}</li>
+            <li>
+              <Link href="https://linktr.ee/Miaa_bella_7" target="_blank">
+                📅 Book an appointment / Inquire
+              </Link>
+            </li>
+          </ul>
         </div>
 
-        {/* คอลัมน์ที่ 3: โซเชียลมีเดีย */}
-        <div className={styles.section}>
-          <h3>{dict.follow}</h3>
-          <div className={styles.socials}>
-            <Link href="#" target="_blank" rel="noopener noreferrer">Instagram</Link>
-            <Link href="#" target="_blank" rel="noopener noreferrer">Facebook</Link>
-          </div>
+        {/* คอลัมน์ 3: โซเชียลมีเดีย */}
+        <div className={styles.column}>
+          <h4 className={styles.title}>{dict.footer.follow}</h4>
+          <ul className={styles.socialLinks}>
+            <li>
+              {/* ลิงก์ไป IG ของร้าน */}
+              <Link href="https://www.instagram.com/mia.amore_tattoo.studio/" target="_blank">
+                Instagram
+              </Link>
+            </li>
+          </ul>
         </div>
 
       </div>
 
-      {/* แถบด้านล่างสุด */}
-      <div className={styles.bottomBar}>
-        <p>&copy; {new Date().getFullYear()} TattooStudio. {dict.rights}.</p>
+      <div className={styles.copyright}>
+        <p>&copy; {currentYear} Mia Bella Tattoo. {dict.footer.rights}.</p>
       </div>
     </footer>
   );

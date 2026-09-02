@@ -13,9 +13,11 @@
     "view_all": "ดูผลงานทั้งหมด"
   },
   "footer": {
-    "contact": "ติดต่อเรา",
+    "about": "เกี่ยวกับร้าน",
+    "about_desc": "Mia Bella Tattoo & Piercing Shop รับสักและเจาะร่างกาย ออกแบบลายสักเฉพาะบุคคล",
+    "contact": "ช่องทางการติดต่อ",
     "follow": "ติดตามผลงาน",
-    "address": "Bangkok, Thailand",
+    "address": "กรุงเทพมหานคร, ประเทศไทย",
     "rights": "สงวนลิขสิทธิ์"
   },
   "gallery_page": {
