@@ -34,7 +34,7 @@ const mockDict = {
   }
 };
 
-export default function Home({ params }: { params: Promise<{ lang: 'en' | 'th' }> }) {
+export default function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = use(params);
   // ระบุ type เป็น any ไปก่อนสำหรับ dict (หรือถ้าก่อนหน้านี้ไม่ติดแดงก็ปล่อยผ่านได้ครับ)
   const dict = (mockDict as any)[lang]; 

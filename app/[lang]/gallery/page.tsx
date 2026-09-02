@@ -21,7 +21,7 @@ const mockDict = {
   }
 };
 
-export default function GalleryPage({ params }: { params: Promise<{ lang: 'en' | 'th' }> }) {
+export default function GalleryPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = use(params);
   const dict = (mockDict as any)[lang];
 
